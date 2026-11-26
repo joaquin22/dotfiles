@@ -1,9 +1,12 @@
 (include "left/workspaces.yuck")
 (include "left/updates.yuck")
 (include "calendar.yuck")
-(include "battery.yuck")
+(include "right/battery.yuck")
 (include "right/wifi.yuck")
 (include "right/volume.yuck")
+(include "right/bright.yuck")
+(include "right/bluetooth.yuck")
+(include "right/sidebar.yuck")
 
 (defwidget bar []
   (box :class "bar"
@@ -41,11 +44,21 @@
         (wifi)
       )
       (box :class "bar-pill"
+        (bluetooth)
+      )
+      (box :class "bar-pill"
         (volume)
+      )
+      (box :class "bar-pill"
+        (bright)
       )
       (box :class "bar-pill"
         (battery)
       )
+      (box :class "bar-pill"
+        (sidebar)
+      )
+      
     )
   )
 )

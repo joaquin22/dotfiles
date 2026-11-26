@@ -127,12 +127,12 @@
                 :class "wifi-buttons"
                 :onclick "/usr/bin/eww update wificonfigrev=false && ./scripts/wifi-disconnect.sh"
                 :height 30
-                (label :text "Disconnect")
+                (label :text "Disconnect" :class "disconnect")
               )
               (eventbox :cursor "pointer"
                 :class "wifi-buttons"
                 :onclick "/usr/bin/eww update wificonfigrev=false && nmcli connection delete \"${wifissidrev}\""
-                (label :text "Remove")
+                (label :text "Remove" :class "remove")
               )
             )
           )

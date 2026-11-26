@@ -1,0 +1,227 @@
+(defpoll get_uptime :interval "1s"
+  "uptime -p"
+)
+
+(defpoll get_light :interval "1s"
+  "brightnessctl -m | awk -F, '{gsub(/%/, \"\", \$4); print \$4}'"
+)
+
+(defvar ctlrev false)
+
+(defwidget sidebar []
+  (box :class "power"
+    :orientation "h"
+    (eventbox
+      :onclick "./scripts/usrctl.sh"
+      :cursor "pointer"
+      :class "power-eventbox"
+      (label :text "󰻃 ")
+    )
+  )
+)
+
+(defwindow usrctl
+  :monitor 0
+  :stacking "overlay"
+  :geometry (geometry :anchor "top right"
+    :x "5px"
+    :y "-4px"
+    :width "425px"
+    :height "91.9%"
+  )
+  (box :space-evenly false
+    :halign "end"
+    (revealer :transition "slideleft"
+      :reveal ctlrev
+      :duration "350ms"
+      (usrctl-widget :uptime get_uptime)
+    )
+  )
+)
+
+(defwidget usrctl-widget [uptime]
+  (box :space-evenly false
+    :valign "start"
+    (eventbox :class "shadow-container"
+      :onhoverlost "./scripts/usrctl.sh"
+      (box :orientation "v"
+        :space-evenly false
+        (box :class "main-container"
+          :orientation "v"
+          :halign "center"
+          :space-evenly false
+          (box :class "profile-container"
+            :space-evenly false
+            (box :class "profile"
+              :space-evenly false
+              :valign "start"
+              :halign "start"
+              (box :class "pfp")
+              (box :class "pfp-text"
+                :orientation "v"
+                :space-evenly false
+                (box :class "username"
+                  :space-evenly false
+                  (label :text "Joaco")
+                )
+                (box :class "uptime"
+                  :space-evenly false
+                  (label :limit-width 25 :text "${uptime}")
+                )
+                (box :class "ctlpanel"
+                  (eventbox :cursor "pointer"
+                    :class "shutdown"
+                    :onclick "systemctl poweroff"
+                    :tooltip " Shutdown "
+                    (label :text "⏻")
+                  )
+                  (eventbox :cursor "pointer"
+                    :class "logout"
+                    :onclick "loginctl terminate-user $USER"
+                    :tooltip " Logout "
+                    (label :text "")
+                  )
+                  (eventbox :cursor "pointer"
+                    :class "lockscr"
+                    :onclick "./scripts/lock.sh"
+                    :tooltip " Lock "
+                    (label :text "\\uf023")
+                  )
+                  (eventbox :cursor "pointer"
+                    :class "reboot"
+                    :onclick "systemctl reboot"
+                    :tooltip " Reboot "
+                    (label :text "\\uf021")
+                  )
+                  (eventbox :cursor "pointer"
+                    :class "suspend"
+                    :onclick "systemctl suspend"
+                    :tooltip " Sleep "
+                    (label :text "󰒲")
+                  )
+                  (eventbox :cursor "pointer"
+                    :class "hibernate"
+                    :onclick "systemctl hibernate"
+                    :tooltip " Hibernate "
+                    (label :text "\\uf2dc")
+                  )
+                )
+              )
+            )
+          )
+          
+          (box :class "monitor-container"
+            :orientation "v"
+            :space-evenly false
+            (box :class "sysctl"
+              :orientation "v"
+              :space-evenly false
+              (box :class "sys"
+                (box :class "cpu-box"
+                  :orientation "v"
+                  :space-evenly false
+                  (eventbox :class "cpu-hover"
+                    :tooltip " ${round(EWW_CPU.avg,1)}% used "
+                    (circular-progress :class "cpu"
+                      :value {round(EWW_CPU.avg,10)}
+                      :thickness 5
+                      (box :class "cpuico"
+                        (label :text " ")
+                      )
+                    )
+                  )
+                  (box :class "cpu-text"
+                    :space-evenly false
+                    :halign "center"
+                    (box :class "cpu01"
+                      "CPU "
+                    )
+                    (box :class "cpu02"
+                      "${round(EWW_CPU.avg,0)}%"
+                    )
+                  )
+                )
+                (box :class "ram-box"
+                  :orientation "v"
+                  :space-evenly false
+                  (eventbox :class "ram-hover"
+                    :tooltip " ${round(EWW_RAM.used_mem/1073741824,1)}GB used "
+                    (circular-progress :class "ram"
+                      :value {round(EWW_RAM.used_mem_perc,10)}
+                      :thickness 5
+                      (box :class "ramico"
+                        (label :text " ")
+                      )
+                    )
+                  )
+                  (box :class "ram-text"
+                    :space-evenly false
+                    :halign "center"
+                    (box :class "ram01"
+                      "RAM "
+                    )
+                    (box :class "ram02"
+                      "${round(EWW_RAM.used_mem_perc,0)}%"
+                    )
+                  )
+                )
+                (box :class "disk-box"
+                  :orientation "v"
+                  :space-evenly false
+                  (eventbox :class "disk-hover"
+                    :tooltip " ${round(EWW_DISK["/"].used/1073741824,1)}GB used "
+                    (circular-progress :class "disk"
+                      :value {round(EWW_DISK["/"].used_perc,10)}
+                      :thickness 5
+                      (box :class "diskico"
+                        (label :text " ")
+                      )
+                    )
+                  )
+                  (box :class "disk-text"
+                    :space-evenly false
+                    :halign "center"
+                    (box :class "disk01"
+                      "DISK "
+                    )
+                    (box :class "disk02"
+                      "${round(EWW_DISK["/"].used_perc,0)}%"
+                    )
+                  )
+                )
+              )
+              (box :class "sliderctl"
+                :orientation "v"
+                :spacing 15
+                (box :class "volume-slider"
+                  :space-evenly false
+                  :halign "center"
+                  (label :text "${volico}")
+                  (scale :class "vol"
+                    :value get_vol
+                    :max 101
+                    :min 0
+                    :round-digits 0
+                    :onchange "pamixer --set-volume {}"
+                  )
+                )
+                (box :class "light-slider"
+                  :space-evenly false
+                  :halign "center"
+                  (label :text "")
+                  (scale :value get_light
+                    :class "lig"
+                    :max 101
+                    :min 1
+                    :round-digits 0
+                    :onchange "brightnessctl set {}%"
+                  )
+                )
+              )
+            )
+          )
+        )
+        
+      )
+    ))
+)

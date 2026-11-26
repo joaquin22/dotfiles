@@ -57,7 +57,6 @@
       (label :class "loading-text" :text "Buscando actualizaciones...")
     )
     
-    ;; Lista real (oculta mientras carga)
     (scroll :vscroll true :height 260 :visible {!updating}
       (literal :content updates_body)
     )
@@ -69,7 +68,7 @@
       (box :hexpand true)
       (eventbox :cursor "pointer"
         (button :class "update-all-btn"
-          :onclick "~/.config/eww/scripts/update-all.sh &"
+          :onclick "eww close update-panel; ~/.config/eww/scripts/paru-update.sh &"
           (label :text "Actualizar todo")
         )
       )

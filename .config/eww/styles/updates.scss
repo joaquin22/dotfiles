@@ -60,6 +60,7 @@
 
 .row {
     background-color: $row;
+    box-shadow: 0 2px 3px 2px $row-shadow;
     border-radius: 10px;
     padding: 12px 14px;
     margin-bottom: 6px;

@@ -1,0 +1,182 @@
+.main-container {
+    box-shadow: 0 2px 3px 2px #06060b;
+    margin: 5.5px;
+    border-radius: 20px;
+    min-width: 385px;
+    background-color: $widgets-bg;
+    border: 1px solid $border;
+    padding: 5px;
+}
+
+.pfp {
+    background-image: url('/home/joaco/.config/eww/pfp.png');
+    background-size: 90px;
+    background-position: 50% 35%;
+    background-repeat: no-repeat;
+    min-height: 90px;
+    min-width: 90px;
+    border-radius: 100%;
+    margin-right: 20px;
+}
+
+.username {
+    color: rgb(48, 100, 170);
+
+    label {
+
+        font-size: 30px;
+    }
+}
+
+.uptime {
+    color: rgb(205, 212, 246);
+
+    label {
+
+        font-size: 17px;
+    }
+}
+
+.ctlpanel {
+    min-width: 230px;
+    margin-top: 10px;
+    border-radius: 20px;
+    padding: 5px;
+    background-color: rgba(65, 72, 86, 0.3);
+    font-family: "JetBrainsMono Nerd Font";
+    box-shadow: 0 2px 3px 2px $row-shadow;
+}
+
+.cpu-box,
+.ram-box,
+.disk-box {
+    margin: 0px 10px;
+    border-radius: 15px;
+    box-shadow: 0 2px 3px 2px $row-shadow;
+    background-color: rgba(45, 52, 66, 0.3);
+}
+
+.cpu,
+.ram,
+.disk {
+    border-radius: 100px;
+    margin-top: 20px;
+}
+
+.cpu,
+.cpu01 {
+    color: #FF6B6B;
+}
+
+.ram,
+.ram01 {
+    color: #4D9FEC;
+}
+
+.disk,
+.disk01 {
+    color: #43E97B;
+}
+
+.cpu02,
+.ram02,
+.disk02 {
+    color: rgb(205, 212, 246);
+}
+
+.ramico,
+.diskico,
+.cpuico {
+    margin-right: 15px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.cpuico,
+.ramico,
+.diskico {
+    margin-left: 20px;
+}
+
+.cpu,
+.ram,
+.disk {
+    background-color: rgb(0, 0, 0);
+}
+
+.cpu-text,
+.ram-text,
+.disk-text {
+    margin-bottom: 10px;
+}
+
+.ram-text,
+.disk-text {
+    margin-top: 3.2px;
+}
+
+.sliderctl {
+    border-radius: 15px;
+    box-shadow: 0 2px 3px 2px $row-shadow;
+    background-color: rgba(45, 52, 66, 0.3);
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.monitor-container {
+    margin-top: 20px;
+    margin-bottom: 6px;
+}
+
+.volume-slider {
+    margin-top: 10px;
+    margin-left: 13px;
+}
+
+.light-slider {
+    margin-bottom: 10px;
+    margin-left: 13px;
+}
+
+.vol trough {
+    all: unset;
+    background-color: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 3px 2px $row-shadow;
+    border-radius: 50px;
+    min-height: 10px;
+    min-width: 250px;
+    margin: 0 20px 0 20px;
+}
+
+.vol trough highlight {
+    all: unset;
+    background-color: $orange;
+    border-radius: 10px;
+}
+
+.volume-slider {
+    color: $orange;
+}
+
+.lig trough {
+    all: unset;
+    background-color: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 3px 2px $row-shadow;
+    border-radius: 50px;
+    min-height: 10px;
+    min-width: 250px;
+    margin: 0 20px 0 20px;
+}
+
+.lig trough highlight {
+    all: unset;
+    background-color: rgb(219, 193, 117);
+    border-radius: 10px;
+}
+
+.light-slider {
+    color: rgb(219, 193, 117);
+}

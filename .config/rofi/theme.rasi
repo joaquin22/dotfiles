@@ -1,0 +1,149 @@
+/* vim:ft=css
+ *
+ * Minimal Rofi theme
+ * Uso:
+ *   mkdir -p ~/.config/rofi
+ *   cp config.rasi ~/.config/rofi/config.rasi
+ *
+ * Lanzar:
+ *   rofi -show drun
+ *   rofi -show combi
+ *
+ * Hyprland (evita animación lenta):
+ *   layerrule = noanim,^(rofi)$
+ */
+
+configuration {
+    modi:                "drun,run,window,combi";
+    combi-modes:         "window,drun,run";
+    show-icons:          true;
+    icon-theme:          "Papirus-Dark";
+    display-drun:        "apps";
+    display-run:         "run";
+    display-window:      "win";
+    display-combi:       "all";
+    drun-display-format: "{name}";
+    window-format:       "{w}  {c}  {t}";
+    font:                "JetBrainsMono Nerd Font 12";
+    terminal:            "kitty";
+    disable-history:     false;
+    hide-scrollbar:      true;
+    sidebar-mode:        false;
+    calc {
+        hint-result: "Res: ";
+        hint-welcome: "Calc";
+    }
+}
+
+* {
+    bg:           #111111;
+    bg-alt:       #1a1a1a;
+    bg-sel:       #2a2a2a;
+    fg:           #e8e8e8;
+    fg-dim:       #6a6a6a;
+    accent:       #7aa2f7;
+    border:       #2e2e2e;
+
+    background-color: transparent;
+    text-color:       @fg;
+    margin:           0;
+    padding:          0;
+    spacing:          0;
+}
+
+window {
+    width:            520px;
+    location:         center;
+    anchor:           center;
+    transparency:     "real";
+    background-color: @bg;
+    border:           1px;
+    border-color:     @border;
+    border-radius:    12px;
+    padding:          12px;
+}
+
+mainbox {
+    children:         [ inputbar, listview ];
+    spacing:          8px;
+    background-color: transparent;
+}
+
+inputbar {
+    children:         [ prompt, entry ];
+    background-color: @bg-alt;
+    border-radius:    8px;
+    padding:          10px 12px;
+    spacing:          10px;
+}
+
+prompt {
+    text-color:       @accent;
+    font:             "JetBrainsMono Nerd Font Bold 12";
+}
+
+entry {
+    placeholder:      "buscar…";
+    placeholder-color:@fg-dim;
+    text-color:       @fg;
+    cursor-color:     @accent;
+    blink:            true;
+}
+
+listview {
+    lines:            8;
+    columns:          1;
+    fixed-height:     false;
+    dynamic:          true;
+    scrollbar:        false;
+    spacing:          2px;
+    background-color: transparent;
+}
+
+element {
+    padding:          8px 10px;
+    border-radius:    6px;
+    background-color: transparent;
+    text-color:       @fg-dim;
+    children:         [ element-icon, element-text ];
+    spacing:          10px;
+}
+
+element-icon {
+    size:             22px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}
+
+element selected {
+    background-color: @bg-sel;
+    text-color:       @fg;
+}
+
+element selected normal {
+    background-color: @bg-sel;
+    text-color:       @fg;
+}
+
+element-text selected {
+    text-color:       @fg;
+}
+
+element alternate {
+    background-color: transparent;
+}
+
+message, error-message {
+    padding:          8px;
+    background-color: @bg-alt;
+    border-radius:    6px;
+}
+
+textbox {
+    text-color:       @fg-dim;
+}

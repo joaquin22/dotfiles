@@ -3,6 +3,7 @@
 @import "styles/volume.scss";
 @import "styles/calendar.scss";
 @import "styles/wifi.scss";
+@import "styles/sidebar.scss";
 
 * {
     all: unset;
@@ -36,10 +37,6 @@
     .ws-empty {
         opacity: 0.5;
     }
-
-    // .ws-occupied {
-    //     background-color: rgba(24, 24, 37, 0.4);
-    // }
 
     .ws-active {
         background-color: rgba(101, 148, 177, 0.863);
@@ -102,6 +99,17 @@
     margin-right: 10px;
 }
 
+.bright-short {
+    color: $yellow;
+}
+
+.bt-short {
+    color: $blue;
+
+    &.off {
+        color: $light-gray;
+    }
+}
 
 tooltip {
     padding: 10px;

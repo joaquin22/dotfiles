@@ -1,0 +1,9 @@
+(defwidget bright []
+  (box :class "bright-short"
+    (box :orientation "h"
+      :space-evenly false
+      (label :text " " :style "margin-right:1px;")
+      (label :class "bsht" :text "${get_light}%")
+    )
+  )
+)
